@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เสียงใต้อ่าว</title>
+<meta name="description" content="An illustrated interactive cross-section of the ground under the Gulf of Thailand. The visitor fires sound waves from a ship, reads the seismic image, steers three wells into gas sands, lights up the coast and decides what happens to the old platform, then saves a poster. Teal sea over sunset-coloured rock layers, in Thai and English. Also: seismic game, drilling simulator, energy portfolio piece.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chonburi&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="stage" class="intro" aria-label="เสียงใต้อ่าว">
+  <canvas id="view" tabindex="0" aria-describedby="say"></canvas>
+
+  <div id="hero">
+    <h1 data-t="title">เสียงใต้อ่าว</h1>
+    <p data-t="lead">ใต้ทะเลอ่าวไทยมีหินซ้อนกันหลายกิโลเมตร ไม่มีใครมองเห็น แต่เราฟังมันได้ ส่งเสียงลงไป อ่านเสียงที่สะท้อนกลับ แล้วขุดหาก๊าซด้วยมือคุณเอง</p>
+    <div class="row"><button id="go" class="main" data-t="start">เริ่มสำรวจ</button><button id="demo" data-t="demo">เล่นให้ดู 1 นาที</button></div>
+  </div>
+
+  <div id="hud">
+    <h2 id="step"></h2>
+    <p id="say" aria-live="polite"></p>
+  </div>
+  <div id="tools"><button id="lang" aria-label="Switch to English">EN</button><button id="mute" aria-pressed="false" data-t="soundOn">ปิดเสียง</button></div>
+  <dl id="read" hidden></dl>
+  <div id="acts"></div>
+  <figure id="scope" hidden><canvas id="trace"></canvas><figcaption data-t="scope">เสียงที่เรือได้ยิน</figcaption></figure>
+  <aside id="panel" hidden></aside>
+</section>
+
+<main>
+  <section class="band b1">
+    <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C160 4 300 10 470 30S800 62 960 34 1130 10 1200 22V61H0Z"/></svg>
+    <div class="in">
+      <h2 data-t="realH">จริงแค่ไหน</h2>
+      <p class="sub" data-t="realP"></p>
+      <div class="two"><div><h3 data-t="realA"></h3><ul id="reals"></ul></div><div><h3 data-t="realB"></h3><ul id="simples"></ul></div></div>
+    </div>
+  </section>
+
+  <section class="band b2">
+    <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C140 48 330 56 520 30S860 2 1010 22 1140 44 1200 36V61H0Z"/></svg>
+    <div class="in">
+      <h2 data-t="crewH">หนึ่งหลุม ใช้คนเก้าสาขา</h2>
+      <p class="sub" data-t="crewP"></p>
+      <ol id="crew"></ol>
+    </div>
+  </section>
+
+  <section class="band b3">
+    <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C200 10 380 6 560 26S900 58 1040 40 1150 20 1200 16V61H0Z"/></svg>
+    <div class="in">
+      <h2 data-t="factH">อ่าวไทยของจริง</h2>
+      <div id="facts"></div>
+      <h3 data-t="srcH">แหล่งข้อมูล</h3>
+      <ul id="srcs"></ul>
+    </div>
+  </section>
+</main>
+<footer><p data-t="foot"></p><a href="#stage" id="again" data-t="top">กลับขึ้นไปสำรวจอีกครั้ง</a></footer>
+
+<dialog id="poster" aria-labelledby="ph">
+  <div class="sheet">
+    <div><img id="pimg" alt=""></div>
+    <div>
+      <h2 id="ph" data-t="posterH">โปสเตอร์ของคุณ</h2>
+      <p data-t="posterP"></p>
+      <label for="who" data-t="who">ชื่อบนโปสเตอร์</label>
+      <input id="who" maxlength="40" autocomplete="name">
+      <div class="row"><button id="save" class="main" data-t="save">บันทึกเป็นภาพ</button><button id="shut" data-t="close">ปิด</button></div>
+      <p id="pmsg" aria-live="polite"></p>
+    </div>
+  </div>
+</dialog>
+
+<script src="text.js"></script>
+<script src="geo.js"></script>
+<script src="wave.js"></script>
+<script src="sound.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
